@@ -1,14 +1,15 @@
 from flask import Flask, render_template, jsonify
 import random
 import time
+import board
+import adafruit_emc2101
 
+i2c = board.I2C();
+emc = adafruit_emc2101.EMC2101(i2c)
 app = Flask(__name__)
 
 def get_temperature():
-    return 32.5 
-
-def get_fan_rpm():
-    return 1450
+    return emc.internal_temperature 
 
 @app.route("/")
 def index():
@@ -18,7 +19,6 @@ def index():
 def status():
     data = {
         "temperature": get_temperature(),
-        "rpm": get_fan_rpm(),
         "timestamp": time.time()
     }
     return jsonify(data)
