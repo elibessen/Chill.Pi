@@ -1,7 +1,7 @@
 import board
 from adafruit_emc2101 import EMC2101
 
-class ChillPIBackend:
+class ChillPiBackend:
     def __init__(self):
         self.i2c = board.I2C()
         self.emc = EMC2101(self.i2c)
