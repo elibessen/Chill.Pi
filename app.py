@@ -1,22 +1,27 @@
-from flask import Flask, render_template, jsonify
-import random
 import time
-import emc2101
+from backend import ChillPiBackend
 
-app = Flask(__name__)
+controller = ChillPiBackend()
 
+print("Chill.Pi started.")
+print("Press Ctrl+C to stop.\n")
 
-@app.route("/")
-def index():
-    return render_template("index.html")
+try:
+    while True:
+        status = controller.get_status()
 
-@app.route("/api/status")
-def status():
-    data = {
-        "temperature": emc2101.get_temperature(),
-        "timestamp": time.time()
-    }
-    return jsonify(data)
+        print("-----------------------------")
+        print(f"Internal temperature: {status['internal_temperature']} °C")
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080, debug=False)  
+        if status["external_temperature"] is not None:
+            print(f"External temperature: {status['external_temperature']} °C")
+        else:
+            print("External temperature: Unavailable")
+
+        print(f"Fan RPM: {status['fan_rpm']}")
+        print(f"Fan speed: {status['fan_duty']}%")
+
+        time.sleep(2)
+
+except KeyboardInterrupt:
+    print("\nChill.Pi stopped.")
