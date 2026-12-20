@@ -3,6 +3,8 @@ from backend import ChillPiBackend
 
 controller = ChillPiBackend()
 
+controller.set_fan_speed(100)
+
 print("Chill.Pi started.")
 print("Press Ctrl+C to stop.\n")
 
